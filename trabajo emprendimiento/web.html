@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Soda Sergio y Agua San Agustín – Entrega de soda y agua purificada a domicilio. Sifones, bidones y dispensers para tu hogar y empresa." />
+  <meta name="keywords" content="soda, agua, sifón, bidón, dispenser, entrega a domicilio, agua purificada" />
+  <title>Soda Sergio & Agua San Agustín</title>
+  <meta name="google-site-verification" content="BJ04BlLESeHTI0cngqAKiLVgWg7KPlXxgmBlXu8q9pg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-deep:   #1a4a6e;
+      --blue-mid:    #2a6fa8;
+      --blue-bright: #5aafd4;
+      --blue-light:  #b8d9ee;
+      --blue-pale:   #deeef8;
+      --white:       #ffffff;
+      --bg:          #f0f7fc;
+      --bg-dark:     #e2eef7;
+      --text-dark:   #0d2535;
+      --text-mid:    #3a5a72;
+      --text-light:  #6a8fa8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--blue-deep);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 64px;
+      border-bottom: 2px solid var(--blue-bright);
+    }
+    .nav-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+    .nav-logo span { color: var(--blue-light); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--blue-bright) !important;
+      color: var(--white) !important;
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      font-weight: 500 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--blue-mid) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: var(--blue-deep);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 3rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 70% at 50% 60%, rgba(90,175,212,0.13) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      border: 1px solid rgba(90,175,212,0.1);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(90,175,212,0.18);
+      color: var(--blue-light);
+      font-size: 0.73rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(90,175,212,0.3);
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+      position: relative; z-index: 2;
+    }
+    .hero-brand {
+      position: relative; z-index: 2;
+      animation: fadeUp 0.8s 0.1s ease both;
+      margin-bottom: 1.8rem;
+    }
+    .hero-brand-line1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      display: block;
+    }
+    .hero-brand-line2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.6rem, 3.5vw, 3rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--blue-light);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      display: block;
+      margin-top: 0.3rem;
+    }
+    .hero-brand-amp {
+      color: rgba(255,255,255,0.3);
+      font-weight: 300;
+      font-style: normal;
+    }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.55);
+      max-width: 500px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.8s 0.2s ease both;
+      position: relative; z-index: 2;
+    }
+    .hero-buttons {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      animation: fadeUp 0.8s 0.3s ease both;
+      position: relative; z-index: 2;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--blue-bright);
+      color: var(--white);
+      padding: 0.85rem 1.8rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--blue-mid); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: transparent;
+      color: rgba(255,255,255,0.8);
+      padding: 0.85rem 1.8rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255,255,255,0.22);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.55); color: var(--white); }
+
+    /* STATS STRIP */
+    .stats-strip {
+      background: var(--blue-mid);
+      display: flex;
+      justify-content: center;
+    }
+    .stat-item {
+      flex: 1; max-width: 260px;
+      padding: 1.8rem 2rem;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.15);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-family: 'Fraunces', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--white);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* SECTION COMMON */
+    section { padding: 6rem 5rem; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 600;
+      color: var(--blue-deep);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .section-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--blue-mid);
+    }
+
+    /* PRODUCTS */
+    #productos { background: var(--white); }
+    .products-header {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 4rem;
+    }
+    .products-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+      margin-top: 0.8rem;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.3rem;
+      max-width: 1200px;
+      margin: 0 auto 1.3rem;
+    }
+    .products-grid-bottom {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .product-card {
+      background: var(--bg);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid var(--bg-dark);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 45px rgba(26,74,110,0.11);
+    }
+    .product-card.featured {
+      border-color: var(--blue-bright);
+      background: var(--blue-pale);
+    }
+    .product-img-wrap {
+      background: var(--white);
+      height: 190px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.5rem;
+      border-bottom: 1.5px solid var(--bg-dark);
+      position: relative;
+    }
+    .product-card.featured .product-img-wrap {
+      border-bottom-color: var(--blue-bright);
+    }
+    .product-img-wrap img {
+      height: 150px;
+      object-fit: contain;
+      transition: transform 0.3s;
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.05); }
+    .product-info { padding: 1.1rem 1.3rem 1.4rem; }
+    .product-badge {
+      display: inline-block;
+      background: var(--blue-pale);
+      color: var(--blue-mid);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+    .product-card.featured .product-badge {
+      background: var(--blue-mid);
+      color: var(--white);
+    }
+    .product-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--blue-deep);
+      margin-bottom: 0.35rem;
+    }
+    .product-desc {
+      font-size: 0.84rem;
+      color: var(--text-mid);
+      line-height: 1.55;
+    }
+    .pack-badge {
+      position: absolute; bottom: 8px; right: 8px;
+      background: var(--blue-mid);
+      color: var(--white);
+      font-size: 0.65rem;
+      font-weight: 500;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+    .abono-includes {
+      margin-top: 0.7rem;
+      display: flex; flex-direction: column; gap: 0.28rem;
+    }
+    .abono-item {
+      font-size: 0.8rem;
+      color: var(--blue-mid);
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .abono-item::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--blue-bright);
+      flex-shrink: 0;
+    }
+
+    /* SERVICES */
+    #servicios { background: var(--blue-deep); }
+    .services-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .services-text .section-title { color: var(--white); }
+    .services-text .section-title em { color: var(--blue-light); }
+    .services-text .section-tag { color: var(--blue-light); }
+    .services-text p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.75;
+      margin-top: 1.2rem;
+      max-width: 440px;
+    }
+    .services-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 2.5rem; }
+    .service-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 1.1rem 1.3rem;
+      transition: background 0.2s;
+    }
+    .service-item:hover { background: rgba(90,175,212,0.12); }
+    .service-icon {
+      width: 38px; height: 38px;
+      flex-shrink: 0;
+      background: rgba(90,175,212,0.18);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .service-item-title { font-weight: 500; color: var(--white); font-size: 0.95rem; margin-bottom: 0.2rem; }
+    .service-item-desc { font-size: 0.82rem; color: rgba(255,255,255,0.52); line-height: 1.5; }
+    .services-image-col { display: flex; flex-direction: column; gap: 1.2rem; }
+    .service-img-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      padding: 1.4rem;
+      display: flex; align-items: center; gap: 1.4rem;
+    }
+    .service-img-card img { width: 80px; height: 80px; object-fit: contain; flex-shrink: 0; }
+    .service-img-card-title { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 0.25rem; }
+    .service-img-card-desc { font-size: 0.82rem; color: rgba(255,255,255,0.52); line-height: 1.5; }
+
+    /* WHY US */
+    #nosotros { background: var(--bg); }
+    .why-inner { max-width: 1100px; margin: 0 auto; }
+    .why-header { text-align: center; margin-bottom: 3.5rem; }
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .why-card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 1.8rem;
+      border: 1.5px solid var(--bg-dark);
+      transition: transform 0.2s;
+    }
+    .why-card:hover { transform: translateY(-4px); }
+    .why-number {
+      font-family: 'Fraunces', serif;
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: var(--blue-pale);
+      line-height: 1;
+      margin-bottom: 0.9rem;
+    }
+    .why-card-title { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 600; color: var(--blue-deep); margin-bottom: 0.4rem; }
+    .why-card-desc { font-size: 0.87rem; color: var(--text-mid); line-height: 1.65; }
+
+    /* CONTACTO */
+    #contacto { background: var(--white); }
+    .contact-inner { max-width: 860px; margin: 0 auto; text-align: center; }
+    .contact-inner .section-title { margin-bottom: 1.2rem; }
+    .contact-inner > p { font-size: 1rem; color: var(--text-mid); line-height: 1.7; max-width: 520px; margin: 0 auto 3rem; }
+    .contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-bottom: 2.5rem; }
+    .contact-card {
+      background: var(--bg);
+      border: 1.5px solid var(--bg-dark);
+      border-radius: 18px;
+      padding: 1.8rem 1.4rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+    }
+    .contact-card-icon {
+      width: 50px; height: 50px;
+      background: var(--blue-pale);
+      border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.35rem;
+    }
+    .contact-card-title { font-family: 'Fraunces', serif; font-size: 0.98rem; font-weight: 600; color: var(--blue-deep); }
+    .contact-card-desc { font-size: 0.83rem; color: var(--text-mid); line-height: 1.55; text-align: center; }
+    .contact-wa-btn {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      background: #25D366;
+      color: var(--white);
+      padding: 1rem 2.2rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .contact-wa-btn:hover { background: #1ebe59; transform: translateY(-2px); }
+    .contact-wa-btn svg { width: 22px; height: 22px; fill: white; }
+
+    /* FOOTER */
+    footer {
+      background: var(--blue-deep);
+      padding: 3rem 5rem 2rem;
+      border-top: 2px solid var(--blue-mid);
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-brand-name { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 600; color: var(--white); margin-bottom: 0.8rem; }
+    .footer-brand-name span { color: var(--blue-light); }
+    .footer-brand-desc { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.65; max-width: 280px; }
+    .footer-col-title { font-size: 0.73rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 1rem; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+    .footer-links a { font-size: 0.87rem; color: rgba(255,255,255,0.58); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--white); }
+    .footer-bottom { max-width: 1100px; margin: 1.5rem auto 0; display: flex; justify-content: space-between; align-items: center; }
+    .footer-copy { font-size: 0.77rem; color: rgba(255,255,255,0.28); }
+
+    /* WHATSAPP FAB */
+    .whatsapp-fab {
+      position: fixed; bottom: 2rem; right: 2rem;
+      width: 58px; height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+      z-index: 200;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .whatsapp-fab:hover { transform: scale(1.08); box-shadow: 0 8px 32px rgba(37,211,102,0.55); }
+    .whatsapp-fab svg { width: 28px; height: 28px; fill: white; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    @media (max-width: 1100px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid-bottom { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 900px) {
+      nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .hero { padding: 7rem 1.5rem 3.5rem; }
+      .services-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .contact-cards { grid-template-columns: 1fr; }
+      footer { padding: 3rem 1.5rem 2rem; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+      .stats-strip { flex-wrap: wrap; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.12); min-width: 140px; }
+    }
+    @media (max-width: 700px) {
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .products-grid-bottom { grid-template-columns: 1fr 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 440px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .products-grid-bottom { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Soda <span>Sergio</span> &amp; Agua San Agustín</div>
+  <ul class="nav-links">
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <span class="hero-eyebrow">Entrega a domicilio</span>
+  <div class="hero-brand">
+    <span class="hero-brand-line1">Soda Sergio</span>
+    <span class="hero-brand-line2"><span class="hero-brand-amp">&amp;</span> Agua San Agustín</span>
+  </div>
+  <p class="hero-desc">Soda y agua purificada a domicilio. Para tu casa, tu oficina o tu negocio.</p>
+  <div class="hero-buttons">
+    <a href="#contacto" class="btn-primary">Contactanos</a>
+    <a href="#productos" class="btn-secondary">Ver productos</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <span class="stat-number">+20</span>
+    <span class="stat-label">Años de experiencia</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">100%</span>
+    <span class="stat-label">Agua purificada</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">Diaria</span>
+    <span class="stat-label">Entrega a domicilio</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">Hogar &amp; Oficina</span>
+    <span class="stat-label">Para todos</span>
+  </div>
+</div>
+
+<!-- PRODUCTOS -->
+<section id="productos">
+  <div class="products-header">
+    <span class="section-tag">Lo que ofrecemos</span>
+    <h2 class="section-title">Nuestros <em>productos</em></h2>
+    <p class="products-subtitle">Soda, agua y dispensers. Todo lo que necesitás, con entrega en tu puerta.</p>
+  </div>
+
+  <!-- Fila 1: 4 productos -->
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="sifon.png" alt="Sifón" />
+      </div>
+      <div class="product-info">
+        <span class="product-badge">Soda</span>
+        <h3 class="product-name">Sifón</h3>
+        <p class="product-desc">Sifón de soda con estructura de plástico.</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="sifon.png" alt="Cajón de soda x6" style="height:130px;" />
+        <span class="pack-badge">x6 sifones</span>
+      </div>
+      <div class="product-info">
+        <span class="product-badge">Pack</span>
+        <h3 class="product-name">Cajón de Soda</h3>
+        <p class="product-desc">Cajón con 6 sifones. Ideal para eventos o para tener siempre soda en casa.</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="bidon.jpeg" alt="Bidón 20L" />
+      </div>
+      <div class="product-info">
+        <span class="product-badge">Agua</span>
+        <h3 class="product-name">Bidón 20 litros</h3>
+        <p class="product-desc">Agua purificada San Agustín en bidón de 20 litros.</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="bidon.jpeg" alt="Bidón 10L" style="height:130px;" />
+      </div>
+      <div class="product-info">
+        <span class="product-badge">Agua</span>
+        <h3 class="product-name">Bidón 10 litros</h3>
+        <p class="product-desc">Lo mismo que el de 20 litros pero en un formato más chico y manejable.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Fila 2: 3 productos -->
+  <div class="products-grid-bottom">
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="dispenser.jpeg" alt="Dispenser de mesa" />
+      </div>
+      <div class="product-info">
+        <span class="product-badge">Accesorio</span>
+        <h3 class="product-name">Dispenser de Mesa</h3>
+        <p class="product-desc">Sin enchufes, fácil de instalar en cualquier lugar.</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="dispenserfc.png" alt="Dispenser frío/calor" />
+      </div>
+      <div class="product-info">
+        <span class="product-badge">Accesorio</span>
+        <h3 class="product-name">Dispenser Frío/Calor</h3>
+        <p class="product-desc">Dispenser de pie con agua fría y caliente. Muy práctico para la oficina o el hogar.</p>
+      </div>
+    </div>
+
+    <div class="product-card featured">
+      <div class="product-img-wrap">
+        <img src="dispenserfc.png" alt="Abono mensual" />
+        <span class="pack-badge">Combo</span>
+      </div>
+      <div class="product-info">
+        <span class="product-badge">Abono</span>
+        <h3 class="product-name">Abono Mensual</h3>
+        <p class="product-desc">Todo incluido para que no te falte nada.</p>
+        <div class="abono-includes">
+          <span class="abono-item">3 bidones de 20 litros</span>
+          <span class="abono-item">Dispenser frío/calor</span>
+          <span class="abono-item">Entrega a domicilio</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="services-inner">
+    <div class="services-text">
+      <span class="section-tag">Cómo trabajamos</span>
+      <h2 class="section-title">Servicios que<br /><em>te simplifican</em><br />la vida</h2>
+      <p>Nos adaptamos a tus necesidades para que nunca te falte agua ni soda. Servicio confiable, puntual y con trato personalizado.</p>
+      <div class="services-list">
+        <div class="service-item">
+          <div class="service-icon">🚚</div>
+          <div>
+            <div class="service-item-title">Entrega a domicilio</div>
+            <div class="service-item-desc">Llevamos los productos directamente a tu puerta, con horarios acordados y regularidad.</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-icon">🔄</div>
+          <div>
+            <div class="service-item-title">Recarga y retiro de envases</div>
+            <div class="service-item-desc">Retiramos tus sifones y bidones vacíos y los reemplazamos por nuevos. Sin vueltas.</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-icon">🏢</div>
+          <div>
+            <div class="service-item-title">Servicio para empresas</div>
+            <div class="service-item-desc">Abastecemos oficinas y comercios con planes según el consumo.</div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-icon">🧊</div>
+          <div>
+            <div class="service-item-title">Alquiler de dispensers</div>
+            <div class="service-item-desc">Consultanos por el alquiler o venta de dispensers de mesa y de pie.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="services-image-col">
+      <div class="service-img-card">
+        <img src="bidon.jpeg" alt="Bidón de agua" />
+        <div>
+          <div class="service-img-card-title">Agua San Agustín</div>
+          <div class="service-img-card-desc">Bidones de 10 y 20 litros, listos para usar.</div>
+        </div>
+      </div>
+      <div class="service-img-card">
+        <img src="sifon.png" alt="Sifón" />
+        <div>
+          <div class="service-img-card-title">Soda Sergio</div>
+          <div class="service-img-card-desc">Por unidad o en cajón de 6 sifones.</div>
+        </div>
+      </div>
+      <div class="service-img-card">
+        <img src="dispenserfc.png" alt="Dispenser frío/calor" />
+        <div>
+          <div class="service-img-card-title">Dispensers</div>
+          <div class="service-img-card-desc">De mesa o de pie, con frío y calor.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ ELEGIRNOS -->
+<section id="nosotros">
+  <div class="why-inner">
+    <div class="why-header">
+      <span class="section-tag">Por qué elegirnos</span>
+      <h2 class="section-title">Calidad y confianza<br /><em>en cada entrega</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-number">01</div>
+        <div class="why-card-title">Agua 100% purificada</div>
+        <p class="why-card-desc">San Agustín pasa por un proceso de purificación riguroso para garantizar la mejor calidad en cada bidón.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-number">02</div>
+        <div class="why-card-title">Puntualidad garantizada</div>
+        <p class="why-card-desc">Coordinamos los turnos con vos para que siempre tengas agua y soda cuando las necesitás.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-number">03</div>
+        <div class="why-card-title">Trato personalizado</div>
+        <p class="why-card-desc">Nos conocemos con nuestros clientes y nos adaptamos para darte el mejor servicio.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-number">04</div>
+        <div class="why-card-title">Precios accesibles</div>
+        <p class="why-card-desc">Manejamos precios justos para todos. Consultá por nuestros planes y combos.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-number">05</div>
+        <div class="why-card-title">Para todos los espacios</div>
+        <p class="why-card-desc">Desde una familia hasta una empresa, tenemos la solución para cada caso.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-number">06</div>
+        <div class="why-card-title">Experiencia de años</div>
+        <p class="why-card-desc">Llevamos muchos años en el rubro, y eso se nota en cada entrega.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contact-inner">
+    <span class="section-tag">Ponéte en contacto</span>
+    <h2 class="section-title" style="margin-bottom:1.2rem;">Estamos para <em>ayudarte</em></h2>
+    <p>Escribinos por WhatsApp para hacer tu pedido, consultar precios o coordinar la primera entrega.</p>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="contact-card-icon">📱</div>
+        <div class="contact-card-title">WhatsApp / Teléfono</div>
+        <p class="contact-card-desc">Escribinos directo para hacer tu pedido o consultarnos sin compromiso.</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">📍</div>
+        <div class="contact-card-title">Zona de entrega</div>
+        <p class="contact-card-desc">Consultá si llegamos a tu barrio. Cubrimos una amplia zona de la ciudad.</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-card-icon">🕐</div>
+        <div class="contact-card-title">Horario de atención</div>
+        <p class="contact-card-desc">Lunes a sábado en horario comercial.</p>
+      </div>
+    </div>
+    <a href="https://wa.me/5493416185980" target="_blank" rel="noopener" class="contact-wa-btn">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Escribinos por WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">Soda <span>Sergio</span> &amp; Agua San Agustín</div>
+      <p class="footer-brand-desc">Soda y agua purificada a tu puerta. Calidad, puntualidad y el trato de siempre.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Productos</div>
+      <ul class="footer-links">
+        <li><a href="#productos">Sifón</a></li>
+        <li><a href="#productos">Cajón de Soda x6</a></li>
+        <li><a href="#productos">Bidón 20 litros</a></li>
+        <li><a href="#productos">Bidón 10 litros</a></li>
+        <li><a href="#productos">Dispenser de mesa</a></li>
+        <li><a href="#productos">Dispenser frío/calor</a></li>
+        <li><a href="#productos">Abono mensual</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Empresa</div>
+      <ul class="footer-links">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#nosotros">Por qué elegirnos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Soda Sergio &amp; Agua San Agustín. Todos los derechos reservados.</span>
+    <span class="footer-copy">Entrega a domicilio</span>
+  </div>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a href="https://wa.me/5493416185980" target="_blank" rel="noopener" class="whatsapp-fab" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .why-card, .service-item, .service-img-card, .contact-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
